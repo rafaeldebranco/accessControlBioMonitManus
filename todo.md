@@ -113,20 +113,20 @@
 - [ ] Test access control workflow end-to-end
 
 ## Docker & Deployment
-- [ ] Create Dockerfile for backend
+- [x] Create Dockerfile for backend
 - [ ] Create Dockerfile for frontend
-- [ ] Create docker-compose.yml
-- [ ] Configure environment variables
+- [x] Create docker-compose.yml
+- [x] Configure environment variables
 - [ ] Create .dockerignore files
 
 ## Documentation
-- [ ] Create README.md with project overview
+- [x] Create README.md with project overview
 - [ ] Create API documentation
-- [ ] Create installation guide
-- [ ] Create configuration guide
+- [x] Create installation guide (SETUP.md)
+- [x] Create configuration guide (SETUP.md)
 - [ ] Create user guide
 - [ ] Create developer guide
-- [ ] Create troubleshooting guide
+- [x] Create troubleshooting guide (SETUP.md)
 
 ## GitHub Repository
 - [ ] Initialize GitHub repository
@@ -134,3 +134,4 @@
 - [ ] Create GitHub Actions CI/CD pipeline
 - [ ] Create issue templates
 - [ ] Create pull request templates
+- [ ] Create LICENSE file (MIT)
