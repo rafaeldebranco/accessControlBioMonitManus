@@ -1,0 +1,1 @@
+ALTER TABLE `access_logs` MODIFY COLUMN `facial_device_id` int NOT NULL;

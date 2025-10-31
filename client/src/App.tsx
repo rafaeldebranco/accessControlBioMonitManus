@@ -4,6 +4,11 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import DashboardLayout from "./components/DashboardLayout";
+import Dashboard from "./pages/Dashboard";
+import FacialDevices from "./pages/FacialDevices";
+import VideoDevices from "./pages/VideoDevices";
+import AccessLogs from "./pages/AccessLogs";
 import Home from "./pages/Home";
 
 function Router() {
@@ -11,6 +16,10 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/dashboard"} component={() => <DashboardLayout><Dashboard /></DashboardLayout>} />
+      <Route path={"/facial-devices"} component={() => <DashboardLayout><FacialDevices /></DashboardLayout>} />
+      <Route path={"/video-devices"} component={() => <DashboardLayout><VideoDevices /></DashboardLayout>} />
+      <Route path={"/access-logs"} component={() => <DashboardLayout><AccessLogs /></DashboardLayout>} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

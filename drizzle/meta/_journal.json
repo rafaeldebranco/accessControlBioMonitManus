@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1761874730495,
+      "tag": "0000_faulty_spiral",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1761874785585,
+      "tag": "0001_crazy_franklin_storm",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1761875015728,
+      "tag": "0002_uneven_molecule_man",
+      "breakpoints": true
+    }
+  ]
 }

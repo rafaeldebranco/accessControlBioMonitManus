@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, facialDevices, videoDevices, doorControls, userBiometrics, accessLogs, videoEvents } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,79 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function getAllUsers() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(users).orderBy(users.createdAt);
+}
+
+// Facial Devices Queries
+export async function getAllFacialDevices() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(facialDevices).orderBy(facialDevices.createdAt);
+}
+
+export async function getFacialDeviceById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(facialDevices).where(eq(facialDevices.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Video Devices Queries
+export async function getAllVideoDevices() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(videoDevices).orderBy(videoDevices.createdAt);
+}
+
+export async function getVideoDeviceById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(videoDevices).where(eq(videoDevices.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Door Controls Queries
+export async function getAllDoorControls() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(doorControls).orderBy(doorControls.createdAt);
+}
+
+export async function getDoorControlById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(doorControls).where(eq(doorControls.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// User Biometrics Queries
+export async function getUserBiometricsByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(userBiometrics).where(eq(userBiometrics.userId, userId));
+}
+
+// Access Logs Queries
+export async function getAccessLogs(limit = 100, offset = 0) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(accessLogs).orderBy(accessLogs.timestamp).limit(limit).offset(offset);
+}
+
+export async function getAccessLogsByUserId(userId: number, limit = 100) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(accessLogs).where(eq(accessLogs.userId, userId)).orderBy(accessLogs.timestamp).limit(limit);
+}
+
+// Video Events Queries
+export async function getVideoEvents(limit = 100, offset = 0) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(videoEvents).orderBy(videoEvents.timestamp).limit(limit).offset(offset);
+}
+
+
